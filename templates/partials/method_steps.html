@@ -1,0 +1,10 @@
+<ol class="method-steps">
+    {% for icon, title, description in steps %}
+    <li>
+        <span class="step-icon">{% include "partials/icon.html" with icon=icon %}</span>
+        <h3>{{ forloop.counter }}. {{ title }}</h3>
+        <p>{{ description }}</p>
+    </li>
+    {% endfor %}
+</ol>
+

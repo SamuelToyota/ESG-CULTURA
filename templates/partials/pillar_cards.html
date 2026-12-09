@@ -1,0 +1,10 @@
+<div class="solution-grid">
+    {% for slug, pillar in pillars.items %}
+    <article class="solution-card solution-{{ slug }}">
+        <h3>{% include "partials/icon.html" with icon=pillar.icon %}{{ pillar.name }}</h3>
+        <p>{{ pillar.description }}</p>
+        <a class="learn-link" href="{% url 'core:pillar' slug %}" aria-label="Saiba mais sobre {{ pillar.name }}"><span>{% include "partials/icon.html" with icon="arrow" %}</span> Saiba mais</a>
+    </article>
+    {% endfor %}
+</div>
+

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Soluções — CULTURA ESG{% endblock %}
+{% block content %}
+<header class="page-banner"><div class="container">
+    <p class="eyebrow">Nossas soluções</p>
+    <h1>Soluções que transformam cultura e geram valor.</h1>
+    <p>Consultoria e treinamento alinhados aos desafios e objetivos de cada organização.</p>
+</div></header>
+<div class="container page-content">
+    {% include "partials/pillar_cards.html" %}
+    <section class="prose">
+        <h2>Soluções personalizadas</h2>
+        <p>A partir de um diagnóstico, construímos propostas de trabalho que podem envolver consultoria, treinamento, desenvolvimento de programas, elaboração de políticas e acompanhamento de resultados.</p>
+    </section>
+    {% include "partials/cta.html" %}
+</div>
+{% endblock %}
+

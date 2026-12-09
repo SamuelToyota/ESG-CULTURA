@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% block description %}Consultoria e treinamento em pessoas, sustentabilidade e governança.{% endblock %}">
+    <meta name="theme-color" content="#062b42">
+    <title>{% block title %}CULTURA ESG — Consultoria e Treinamento{% endblock %}</title>
+    <link rel="icon" href="{% static 'images/marca.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    {% block header %}
+    {% with current=request.resolver_match.url_name %}
+    <header class="site-header">
+        <div class="container header-inner">
+            {% include "partials/brand.html" %}
+            <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false" hidden>
+                {% include "partials/icon.html" with icon="menu" %}
+            </button>
+            <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+                <a href="{% url 'core:home' %}" {% if current == 'home' %}aria-current="page"{% endif %}>Início</a>
+                <a href="{% url 'core:about' %}" {% if current == 'about' %}aria-current="page"{% endif %}>Quem somos</a>
+                <details class="nav-dropdown">
+                    <summary{% if current == 'solutions' or current == 'pillar' %} class="is-current"{% endif %}>Soluções {% include "partials/icon.html" with icon="chevron" %}</summary>
+                    <div class="nav-drawer">
+                        <a href="{% url 'core:solutions' %}" {% if current == 'solutions' %}aria-current="page"{% endif %}>Todas as soluções</a>
+                        {% for slug, pillar in pillars.items %}
+                        <a href="{% url 'core:pillar' slug %}" {% if current == 'pillar' and request.resolver_match.kwargs.slug == slug %}aria-current="page"{% endif %}>{{ pillar.name }}</a>
+                        {% endfor %}
+                    </div>
+                </details>
+                <a href="{% url 'core:methodology' %}" {% if current == 'methodology' %}aria-current="page"{% endif %}>Metodologia</a>
+                <a href="{% url 'core:knowledge' %}" {% if current == 'knowledge' %}aria-current="page"{% endif %}>Conteúdos</a>
+                <a class="button button-gold header-contact" href="{% if contact_whatsapp %}{{ contact_whatsapp }}{% else %}{% url 'core:contact' %}{% endif %}"{% if not contact_whatsapp and current == 'contact' %} aria-current="page"{% endif %}>
+                    {% if contact_whatsapp %}{% include "partials/icon.html" with icon="whatsapp" %}{% else %}{% include "partials/icon.html" with icon="mail" %}{% endif %}
+                    Fale conosco
+                </a>
+            </nav>
+        </div>
+    </header>
+    {% endwith %}
+    {% endblock %}
+    <main id="conteudo" tabindex="-1">{% block content %}{% endblock %}</main>
+    {% block footer %}
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-intro">
+                {% include "partials/brand.html" %}
+                <p>Consultoria e treinamento em pessoas, sustentabilidade e governança.</p>
+            </div>
+            <div>
+                <h2>Navegação</h2>
+                <ul>
+                    <li><a href="{% url 'core:home' %}">Início</a></li>
+                    <li><a href="{% url 'core:about' %}">Quem somos</a></li>
+                    <li><a href="{% url 'core:solutions' %}">Soluções</a></li>
+                    <li><a href="{% url 'core:methodology' %}">Metodologia</a></li>
+                    <li><a href="{% url 'core:knowledge' %}">Conteúdos</a></li>
+                    <li><a href="{% url 'core:experiences' %}">Experiência e resultados</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Áreas de atuação</h2>
+                <ul>
+                    {% for slug, pillar in pillars.items %}
+                    <li><a href="{% url 'core:pillar' slug %}">{{ pillar.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h2>Contato</h2>
+                <ul>
+                    <li><a href="{% url 'core:contact' %}">Fale conosco</a></li>
+                    <li><a href="{% url 'core:proposal' %}">Solicite uma proposta</a></li>
+                    {% include "partials/channels.html" %}
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© CULTURA ESG. Todos os direitos reservados.</p>
+            <div><a href="{% url 'core:privacy' %}">Política de privacidade</a><a href="{% url 'core:accessibility' %}">Declaração de acessibilidade</a></div>
+        </div>
+    </footer>
+    {% endblock %}
+    <script src="{% static 'js/main.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

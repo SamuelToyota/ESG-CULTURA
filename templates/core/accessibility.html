@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Declaração de acessibilidade — CULTURA ESG{% endblock %}
+{% block content %}
+<header class="page-banner"><div class="container"><h1>Declaração de acessibilidade</h1></div></header>
+<div class="container page-content">
+    <article class="prose">
+        <h2>Navegação e leitura</h2>
+        <p>O site oferece navegação por teclado, um atalho para ir ao conteúdo principal, textos alternativos nas imagens informativas e uma interface adaptada a diferentes tamanhos de tela.</p>
+        <h2>Encontrou uma barreira?</h2>
+        <p>Informe a página e o que dificultou sua navegação pelos <a href="{% url 'core:contact' %}">canais de contato</a>.</p>
+    </article>
+</div>
+{% endblock %}
+

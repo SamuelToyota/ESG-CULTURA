@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Experiência e resultados — CULTURA ESG{% endblock %}
+{% block content %}
+<header class="page-banner"><div class="container">
+    <p class="eyebrow">Experiência e resultados</p>
+    <h1>Experiência que transforma</h1>
+    <p>Projetos que conectam pessoas, sustentabilidade e governança aos desafios reais das organizações.</p>
+</div></header>
+<div class="container page-content">
+    {% if indicators %}
+    <section>
+        <h2>Indicadores e resultados</h2>
+        <ul class="indicator-grid">
+            {% for indicator in indicators %}
+            <li><strong>{{ indicator.value }}</strong>{{ indicator.label }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+    <section>
+        <h2>Projetos desenvolvidos</h2>
+        <div class="two-columns">
+            {% for case in cases %}
+            <article class="content-card">
+                {% if case.organization %}<p class="specialty">{{ case.organization }}</p>{% endif %}
+                <h3>{{ case.title }}</h3>
+                <dl class="case-details">
+                    <div><dt>Desafio</dt><dd>{{ case.challenge|linebreaksbr }}</dd></div>
+                    <div><dt>Solução</dt><dd>{{ case.approach|linebreaksbr }}</dd></div>
+                    <div><dt>Resultados</dt><dd>{{ case.outcome|linebreaksbr }}</dd></div>
+                </dl>
+            </article>
+            {% empty %}
+            <p>Converse com nossa equipe para conhecer experiências relacionadas aos desafios da sua organização.</p>
+            {% endfor %}
+        </div>
+    </section>
+    {% include "partials/cta.html" %}
+</div>
+{% endblock %}
+

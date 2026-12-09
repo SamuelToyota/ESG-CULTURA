@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{% if proposal %}Solicite uma proposta{% else %}Contato{% endif %} — CULTURA ESG{% endblock %}
+{% block content %}
+<header class="page-banner"><div class="container">
+    <p class="eyebrow">{% if proposal %}Proposta comercial{% else %}Contato{% endif %}</p>
+    <h1>{% if proposal %}Solicite uma proposta{% else %}Vamos conversar sobre os desafios da sua organização?{% endif %}</h1>
+    <p>{% if proposal %}Conte um pouco sobre o que sua organização precisa. Nossa equipe avaliará as soluções de consultoria e treinamento adequadas ao seu projeto.{% else %}Fale com nossa equipe sobre soluções para uma cultura mais inclusiva, sustentável e responsável.{% endif %}</p>
+</div></header>
+<div class="container page-content contact-layout">
+    {% if contact_form_enabled %}
+    <section id="formulario" class="content-card form-card">
+        <h2>{% if proposal %}Sobre o seu projeto{% else %}Envie uma mensagem{% endif %}</h2>
+        {% if messages %}
+        {% for message in messages %}<p class="form-status" role="status">{{ message }}</p>{% endfor %}
+        {% endif %}
+        {% if form.errors %}<p class="form-error" role="alert">Confira os campos indicados e envie novamente.</p>{% endif %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-grid">
+                {% for field in form %}
+                <div class="form-field{% if field.name == 'message' %} full-width{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label|capfirst }}{% if not field.field.required %} <span>(opcional)</span>{% endif %}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+                {% endfor %}
+            </div>
+            <p class="form-note">Os dados serão usados para responder à sua solicitação. <a href="{% url 'core:privacy' %}">Política de privacidade</a>.</p>
+            <button class="button button-gold" type="submit">{% if proposal %}Solicitar proposta{% else %}Enviar mensagem{% endif %} {% include "partials/icon.html" with icon="arrow" %}</button>
+        </form>
+    </section>
+    {% else %}
+    <section class="content-card">
+        <h2>Canais de atendimento</h2>
+        {% if contact_email or contact_phone_uri or contact_whatsapp or contact_linkedin or contact_instagram %}
+        <ul class="channel-list">{% include "partials/channels.html" %}</ul>
+        {% else %}
+        <p>Os canais oficiais de contato serão divulgados em breve.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+    <aside class="contact-side">
+        <div class="content-card">
+            {% if proposal %}
+            <h2>Quer falar com a equipe?</h2>
+            <p>Consulte os canais de atendimento para dúvidas ou outros assuntos.</p>
+            <a class="text-link" href="{% url 'core:contact' %}">Fale conosco {% include "partials/icon.html" with icon="arrow" %}</a>
+            {% else %}
+            <h2>Solicite uma proposta</h2>
+            <p>Conte-nos sobre sua necessidade de consultoria, treinamento ou desenvolvimento de um projeto.</p>
+            <a class="text-link" href="{% url 'core:proposal' %}">Solicitar proposta {% include "partials/icon.html" with icon="arrow" %}</a>
+            {% endif %}
+        </div>
+        {% if contact_form_enabled %}
+        {% if contact_email or contact_phone_uri or contact_whatsapp or contact_linkedin or contact_instagram %}
+        <div class="content-card">
+            <h2>Canais de comunicação</h2>
+            <ul class="channel-list">{% include "partials/channels.html" %}</ul>
+        </div>
+        {% endif %}
+        {% endif %}
+    </aside>
+</div>
+{% endblock %}
+

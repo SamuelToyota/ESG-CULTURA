@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Metodologia — CULTURA ESG{% endblock %}
+{% block content %}
+<header class="page-banner"><div class="container">
+    <p class="eyebrow">Nossa metodologia</p>
+    <h1>Da estratégia à transformação</h1>
+    <p>Projetos personalizados que conectam diagnóstico, planejamento, implementação e acompanhamento.</p>
+</div></header>
+<div class="container page-content">
+    <section class="method-section method-internal">
+        {% include "partials/method_photo.html" %}
+        <div class="method-copy">
+            <h2>Etapas do método</h2>
+            {% include "partials/method_steps.html" %}
+        </div>
+    </section>
+    <section class="prose">
+        <h2>Como aplicamos a metodologia</h2>
+        <p>Cada projeto parte da realidade da organização. Aplicamos o método a desafios de pessoas, sustentabilidade e governança, com atividades que podem incluir diagnóstico, planejamento estratégico, desenvolvimento de programas, capacitação e acompanhamento.</p>
+        <p>As ações são definidas em conjunto com as áreas envolvidas e acompanhadas com indicadores de acordo com os objetivos do projeto.</p>
+    </section>
+    {% include "partials/cta.html" %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ pillar.name }} — CULTURA ESG{% endblock %}
+{% block content %}
+<header class="page-banner"><div class="container">
+    <p class="eyebrow">Soluções</p>
+    <h1>{{ pillar.name }}</h1>
+    <p>{{ pillar.intro }}</p>
+</div></header>
+<div class="container page-content">
+    <section>
+        <h2>Como podemos apoiar sua organização</h2>
+        <div class="three-columns">
+            {% for title, description in pillar.services %}
+            <article class="content-card"><h3>{{ title }}</h3><p>{{ description }}</p></article>
+            {% endfor %}
+        </div>
+    </section>
+    <aside class="page-cta">
+        <h2>Converse com a CULTURA ESG sobre {{ pillar.name|lower }}</h2>
+        <a class="button button-gold" href="{% url 'core:contact' %}?interesse={{ slug }}">Fale com um especialista {% include "partials/icon.html" with icon="arrow" %}</a>
+    </aside>
+</div>
+{% endblock %}
+

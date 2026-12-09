@@ -1,0 +1,6 @@
+{% if contact_email %}<li><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></li>{% endif %}
+{% if contact_phone and contact_phone_uri %}<li><a href="tel:{{ contact_phone_uri }}">{{ contact_phone }}</a></li>{% endif %}
+{% if contact_whatsapp %}<li><a href="{{ contact_whatsapp }}">WhatsApp</a></li>{% endif %}
+{% if contact_linkedin %}<li><a href="{{ contact_linkedin }}">LinkedIn</a></li>{% endif %}
+{% if contact_instagram %}<li><a href="{{ contact_instagram }}">Instagram</a></li>{% endif %}
+
