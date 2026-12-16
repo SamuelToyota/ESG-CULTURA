@@ -1,0 +1,35 @@
+<div class="accessibility-bar">
+    <div class="container accessibility-bar-inner">
+        <details class="accessibility-tools" id="recursos-de-acessibilidade">
+            <summary>Acessibilidade {% include "partials/icon.html" with icon="chevron" %}</summary>
+            <div class="accessibility-panel">
+                <fieldset class="accessibility-controls" hidden>
+                    <legend>Preferências de leitura</legend>
+                    <div class="accessibility-fields">
+                        <label for="text-size">Tamanho do texto
+                            <select id="text-size">
+                                <option value="100">100% (padrão)</option>
+                                <option value="125">125%</option>
+                                <option value="150">150%</option>
+                                <option value="175">175%</option>
+                                <option value="200">200%</option>
+                            </select>
+                        </label>
+                        <label for="reading-theme">Cor do texto e do fundo
+                            <select id="reading-theme">
+                                <option value="default">Cores do site</option>
+                                <option value="light">Preto no branco</option>
+                                <option value="dark">Branco no preto</option>
+                                <option value="yellow">Amarelo no preto</option>
+                            </select>
+                        </label>
+                        <button type="button" class="accessibility-action" id="reset-reading">Restaurar padrão</button>
+                    </div>
+                </fieldset>
+                <a href="{% url 'core:accessibility' %}">Declaração de acessibilidade</a>
+            </div>
+        </details>
+        <button type="button" class="libras-toggle" id="activate-libras" hidden>Ativar Libras</button>
+        <p id="libras-status" class="libras-status" role="status"></p>
+    </div>
+</div>

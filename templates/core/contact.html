@@ -13,7 +13,16 @@
         {% if messages %}
         {% for message in messages %}<p class="form-status" role="status">{{ message }}</p>{% endfor %}
         {% endif %}
-        {% if form.errors %}<p class="form-error" role="alert">Confira os campos indicados e envie novamente.</p>{% endif %}
+        {% if form.errors %}
+        <div class="form-error" id="form-errors" tabindex="-1" role="alert">
+            <p>Confira os campos indicados e envie novamente.</p>
+            <ul>
+                {% for field in form %}
+                {% if field.errors %}<li><a href="#{{ field.id_for_label }}">{{ field.label|capfirst }}</a></li>{% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
         <form method="post">
             {% csrf_token %}
             {{ form.non_field_errors }}
