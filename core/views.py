@@ -1,3 +1,6 @@
+import re
+from urllib.parse import quote, urlencode
+
 from django.conf import settings
 from django.contrib import messages
 from django.http import Http404
@@ -85,6 +88,14 @@ class ContactView(FormView):
         interest = self.request.GET.get("interesse")
         if interest in PILLARS:
             initial["interest"] = interest
+        topic = self.request.GET.get("tema", "")
+        topics = {label: value for value, label in ContactForm.base_fields["topic"].choices}
+        if topic in topics:
+            initial["topic"] = topics[topic]
+        elif topic in ("Raio-X da Cota PCD", "Programa Inclusão PCD 360"):
+            initial["topic"] = "pcd"
+        elif topic == "Ambiente Respeitoso":
+            initial["topic"] = "ambiente"
         return initial
 
     def get_context_data(self, **kwargs):
@@ -93,6 +104,23 @@ class ContactView(FormView):
     def form_valid(self, form):
         message = form.save(commit=False)
         message.is_proposal = self.proposal
+        if not settings.CULTURA_USE_DATABASE:
+            text = "\n".join([
+                "Contato pelo site Cultura ESG", f"Nome — {message.name}",
+                f"Empresa — {message.organization}", f"E-mail — {message.email}",
+                f"Telefone — {message.phone}", f"Cargo — {message.role}", message.message,
+            ])
+            whatsapp = re.sub(r"\D", "", settings.CULTURA_CONTACT_WHATSAPP)
+            if whatsapp:
+                contact_url = f"https://wa.me/{whatsapp}?" + urlencode({"text": text})
+            elif settings.CULTURA_CONTACT_EMAIL:
+                contact_url = "mailto:" + settings.CULTURA_CONTACT_EMAIL + "?" + urlencode({
+                    "subject": "Contato pelo site Cultura ESG", "body": text,
+                }, quote_via=quote)
+            else:
+                form.add_error(None, "Os canais de contato estão em atualização. Tente novamente em breve.")
+                return self.form_invalid(form)
+            return self.render_to_response(self.get_context_data(form=form, prepared_contact=contact_url))
         message.save()
         confirmation = "Recebemos sua solicitação de proposta." if self.proposal else "Recebemos sua mensagem."
         messages.success(self.request, confirmation + " Obrigado pelo contato.")
@@ -103,4 +131,3 @@ class ContactView(FormView):
 @permission_classes([AllowAny])
 def status(request):
     return Response({"projeto": "CULTURA ESG", "status": "ok"})
-

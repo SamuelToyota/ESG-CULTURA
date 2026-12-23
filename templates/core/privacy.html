@@ -4,13 +4,20 @@
 <header class="page-banner"><div class="container"><h1>Política de privacidade</h1></div></header>
 <div class="container page-content">
     <article class="prose">
-        {% if contact_form_enabled %}
+        {% if contact_uses_database %}
         <h2>Informações enviadas pelos formulários</h2>
         <p>Quando você usa o formulário de contato ou solicita uma proposta, o site registra o nome, a organização, o e-mail, a área de interesse, a mensagem e os demais dados de contato que você decidir fornecer. A CULTURA ESG usa essas informações para responder ao seu pedido e dar continuidade ao atendimento.</p>
         <h2>Armazenamento e acesso</h2>
         <p>As solicitações são armazenadas no sistema e podem ser acessadas pelo painel administrativo por pessoas autorizadas a atender as mensagens. Evite enviar informações sensíveis na mensagem.</p>
         <h2>Cookies de funcionamento</h2>
         <p>O site usa cookies para proteger o envio dos formulários e confirmar o recebimento de solicitações. O acesso ao painel administrativo também usa um cookie de sessão.</p>
+        {% elif contact_form_enabled %}
+        <h2>Informações usadas no contato</h2>
+        <p>O formulário usa o nome, a empresa, o e-mail, o tema e os demais dados fornecidos para preparar sua mensagem. Você conclui o envio pelo WhatsApp ou pelo seu aplicativo de e-mail.</p>
+        <h2>Tratamento da mensagem</h2>
+        <p>Os dados são processados para montar a mensagem e apresentados para sua revisão. O envio ocorre quando você continua no canal escolhido. O provedor desse canal também aplica sua política de privacidade.</p>
+        <h2>Cookies de funcionamento</h2>
+        <p>O formulário usa um cookie de proteção contra envios indevidos.</p>
         {% else %}
         <h2>Canais de atendimento</h2>
         <p>Se você entrar em contato por um dos canais indicados, a CULTURA ESG usa os dados que você enviar para responder à sua solicitação.</p>
@@ -22,4 +29,3 @@
     </article>
 </div>
 {% endblock %}
-

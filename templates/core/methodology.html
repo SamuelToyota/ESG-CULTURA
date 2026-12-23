@@ -1,25 +1,128 @@
 {% extends "base.html" %}
-{% block title %}Metodologia — CULTURA ESG{% endblock %}
+{% block title %}Método Pertencer · Cultura ESG{% endblock %}
 {% block content %}
-<header class="page-banner"><div class="container">
-    <p class="eyebrow">Nossa metodologia</p>
-    <h1>Da estratégia à transformação</h1>
-    <p>Projetos personalizados que conectam diagnóstico, planejamento, implementação e acompanhamento.</p>
-</div></header>
-<div class="container page-content">
-    <section class="method-section method-internal">
-        {% include "partials/method_photo.html" %}
-        <div class="method-copy">
-            <h2>Etapas do método</h2>
-            {% include "partials/method_steps.html" %}
+<div class="social-page methodology-page">
+<section class="page-intro section tone-mist">
+    <div class="container section-inner">
+        <div class="eyebrow">Nosso método</div>
+        <h1>Pertencer · Índice de Inclusão e Direitos</h1>
+        <p class="muted">Uma régua única para medir onde a empresa está em inclusão, equidade e direitos humanos, planejar o avanço e provar o resultado 12 meses depois.</p>
+    </div>
+</section>
+<section class="section container">
+    <h2>Cinco dimensões, 25 indicadores</h2>
+    <p class="muted">Todas têm o mesmo peso.</p>
+    <div class="card-grid">
+        <div class="tone-white card">
+            <div class="level-number">1</div>
+            <h3>Inclusão de PCD e Acessibilidade</h3>
+            <div class="muted">Cota, acessibilidade nas 7 dimensões de Sassaki, adaptação razoável, retenção e carreira.</div>
+            <div class="muted">Peso 20%</div>
         </div>
-    </section>
-    <section class="prose">
-        <h2>Como aplicamos a metodologia</h2>
-        <p>Cada projeto parte da realidade da organização. Aplicamos o método a desafios de pessoas, sustentabilidade e governança, com atividades que podem incluir diagnóstico, planejamento estratégico, desenvolvimento de programas, capacitação e acompanhamento.</p>
-        <p>As ações são definidas em conjunto com as áreas envolvidas e acompanhadas com indicadores de acordo com os objetivos do projeto.</p>
-    </section>
-    {% include "partials/cta.html" %}
+        <div class="tone-white card">
+            <div class="level-number">2</div>
+            <h3>Equidade e Diversidade</h3>
+            <div class="muted">Igualdade salarial, dados com LGPD, seleção, representatividade e políticas não discriminatórias.</div>
+            <div class="muted">Peso 20%</div>
+        </div>
+        <div class="tone-white card">
+            <div class="level-number">3</div>
+            <h3>Direitos Humanos e Cadeia</h3>
+            <div class="muted">Compromisso, avaliação de riscos, fornecedores, canal de queixa e reparação, terceirizados.</div>
+            <div class="muted">Peso 20%</div>
+        </div>
+        <div class="tone-white card">
+            <div class="level-number">4</div>
+            <h3>Ambiente Seguro e Respeitoso</h3>
+            <div class="muted">Assédio e discriminação, psicossocial com recorte de grupos, emergência inclusiva, saúde mental.</div>
+            <div class="muted">Peso 20%</div>
+        </div>
+        <div class="tone-white card">
+            <div class="level-number">5</div>
+            <h3>Liderança, Governança e Evidência</h3>
+            <div class="muted">Comitê com mandato, metas de liderança, escuta, indicadores e riscos na decisão.</div>
+            <div class="muted">Peso 20%</div>
+        </div>
+    </div>
+</section>
+<section class="section tone-white section-bordered">
+    <div class="container section-inner">
+        <h2>Níveis de maturidade</h2>
+        <div class="flow-layout">
+            <div class="tone-white card">
+                <div class="level-number">1</div>
+                <h3>Inicial</h3>
+                <div>Não há gestão; age só quando cobrado.</div>
+            </div>
+            <div class="tone-white card">
+                <div class="level-number">2</div>
+                <h3>Reativo</h3>
+                <div>Ações pontuais, sem registro nem método.</div>
+            </div>
+            <div class="tone-white card">
+                <div class="level-number">3</div>
+                <h3>Estruturado</h3>
+                <div>Política e processo existem; aplicação parcial.</div>
+            </div>
+            <div class="tone-white card">
+                <div class="level-number">4</div>
+                <h3>Gerenciado</h3>
+                <div>Indicadores, metas e responsáveis; funciona na prática.</div>
+            </div>
+            <div class="tone-teal card">
+                <div class="level-number">5</div>
+                <h3>Referência</h3>
+                <div>Pessoas afetadas confirmam; o tema entra nas decisões.</div>
+            </div>
+            <div class="tone-teal card">
+                <div class="level-number">5+</div>
+                <h3>Referência comparada</h3>
+                <div>Nível 5 e resultados comparados com referência pública.</div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section container split-layout">
+    <div>
+        <h2>Regras que tornam o método confiável</h2>
+        <div>
+            <div class="list-entry">
+                <b>Sem evidência, não pontua.</b>
+                <span class="muted">Declaração não basta: vale documento, registro, dado ou observação de campo.</span>
+            </div>
+            <div class="list-entry">
+                <b>Documento vencido não vale.</b>
+                <span class="muted">Laudos, políticas e dados precisam estar dentro da validade.</span>
+            </div>
+            <div class="list-entry">
+                <b>O campo pode rebaixar.</b>
+                <span class="muted">Se as pessoas não conhecem a política ou têm medo do canal, a nota cai.</span>
+            </div>
+            <div class="list-entry">
+                <b>Nada sobre nós sem nós.</b>
+                <span class="muted">Os níveis 4 e 5 exigem a confirmação das pessoas afetadas.</span>
+            </div>
+            <div class="list-entry">
+                <b>A lei vem antes.</b>
+                <span class="muted">Cinco verificações legais aparecem no topo do relatório e limitam a nota.</span>
+            </div>
+        </div>
+    </div>
+    <div class="tone-ink card">
+        <div class="eyebrow">EM BREVE · APÓS O PILOTO</div>
+        <h3>Reconhecimento Pertencer</h3>
+        <div>Empresas nos níveis 4, 5 e 5+ recebem o reconhecimento, válido por 12 meses. O nível 3 recebe certificado de compromisso. Concessão por comitê com membro externo, regulamento público e página de verificação.</div>
+        <div class="flow-layout">
+            <span>Regulamento em preparação</span>
+            <span>Verificação disponível após o piloto</span>
+        </div>
+    </div>
+</section>
+<section class="section tone-teal">
+    <div class="container section-inner split-layout">
+        <h2>Quer saber em que nível sua empresa está?</h2>
+        <a href="{% url 'core:contact' %}" class="tone-white button button-light">Solicitar Diagnóstico Pertencer</a>
+    </div>
+</section>
 </div>
 {% endblock %}
-

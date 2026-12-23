@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.urls import path
 from django.views.generic import TemplateView
 
@@ -9,17 +8,14 @@ from .views import (
 )
 
 app_name = "core"
-if settings.CULTURA_USE_DATABASE:
-    contact_view = ContactView.as_view()
-    proposal_view = ContactView.as_view(proposal=True)
-else:
-    contact_view = TemplateView.as_view(template_name="core/contact.html")
-    proposal_view = TemplateView.as_view(template_name="core/contact.html", extra_context={"proposal": True})
+contact_view = ContactView.as_view()
+proposal_view = ContactView.as_view(proposal=True)
 
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
     path("quem-somos/", TemplateView.as_view(template_name="core/about.html"), name="about"),
     path("solucoes/", TemplateView.as_view(template_name="core/solutions.html"), name="solutions"),
+    path("solucoes/check-up-legal/", TemplateView.as_view(template_name="core/checkup.html"), name="checkup"),
     path("solucoes/<slug:slug>/", PillarView.as_view(), name="pillar"),
     path(
         "metodologia/",
@@ -35,4 +31,3 @@ urlpatterns = [
     path("acessibilidade/", TemplateView.as_view(template_name="core/accessibility.html"), name="accessibility"),
     path("api/status/", status, name="status"),
 ]
-
