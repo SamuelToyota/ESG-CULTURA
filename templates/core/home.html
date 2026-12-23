@@ -1,95 +1,114 @@
-{% extends 'base.html' %}
-{% load static %}
-{% block description %}A CULTURA ESG conecta pessoas, sustentabilidade e governança à estratégia das organizações. Conheça nossas soluções de consultoria e treinamento.{% endblock %}
+{% extends "base.html" %}
+{% block title %}Início · Cultura ESG{% endblock %}
 {% block content %}
-<section class="hero" aria-labelledby="hero-title">
-    <div class="hero-visual">
-        <img
-            src="{% static 'images/equipe-cultura-esg.webp' %}"
-            alt="Ilustração de profissionais reunidos em um ambiente de trabalho inclusivo"
-            width="1500" height="1000" fetchpriority="high">
+<div class="social-page home-page">
+<section class="page-intro section tone-mist">
+    <div class="container section-inner split-layout">
+        <div>
+            <div class="eyebrow">Consultoria e treinamento no pilar social do ESG</div>
+            <h1>Inclusão que se prova, não que se declara.</h1>
+            <p class="muted">Ajudamos empresas a cumprir e ir além da lei em inclusão de pessoas com deficiência, equidade e direitos humanos, com método próprio, evidência documentada e acompanhamento de resultado.</p>
+            <div class="flow-layout">
+                <a href="{% url 'core:checkup' %}" class="button button-primary">Fazer o Check-up Legal do S</a>
+                <a href="{% url 'core:solutions' %}" class="button button-secondary">Ver todas as soluções</a>
+            </div>
+        </div>
+        <div class="tone-white card">
+            <h2>Sua empresa está exposta?</h2>
+            <div class="stack">
+                <div class="inline-layout">
+                    <span>Cota de PCD calculada sobre o total de empregados, com laudos vigentes</span>
+                </div>
+                <div class="inline-layout">
+                    <span>Relatório de Transparência Salarial publicado e com plano de ação</span>
+                </div>
+                <div class="inline-layout">
+                    <span>Riscos psicossociais no PGR (NR-1)</span>
+                </div>
+                <div class="inline-layout">
+                    <span>Medidas e capacitação anual contra assédio (Lei 14.457)</span>
+                </div>
+                <div class="inline-layout">
+                    <span>Empresa e fornecedores fora da &quot;Lista Suja&quot;</span>
+                </div>
+            </div>
+            <div class="muted">Respondemos as cinco em 2 a 3 semanas.</div>
+        </div>
     </div>
-    <div class="container hero-inner">
-        <div class="hero-copy">
-            <p class="eyebrow">Consultoria e treinamento empresarial</p>
-            <h1 id="hero-title">Transformando<br> cultura.<br><em>Gerando valor.</em></h1>
-            <p class="hero-description">Integramos pessoas, sustentabilidade e governança à estratégia das organizações, construindo ambientes mais inclusivos, responsáveis e de alto desempenho.</p>
-            <div class="actions">
-                <a class="button button-gold" href="#solucoes">Conheça nossas soluções {% include "partials/icon.html" with icon="arrow" %}</a>
-                {% if institutional_video %}
-                <a class="button button-outline-light video-button" href="{{ institutional_video }}"><span class="play-icon">{% include "partials/icon.html" with icon="play" %}</span> Assista ao vídeo<br>institucional</a>
-                {% else %}
-                <a class="button button-outline-light" href="{% url 'core:contact' %}">{% include "partials/icon.html" with icon="mail" %} Fale conosco</a>
-                {% endif %}
+</section>
+<section class="section container">
+    <h2>Onde atuamos</h2>
+    <p class="muted">Cinco áreas, as mesmas cinco dimensões que medimos no diagnóstico.</p>
+    <div class="card-grid">
+        <div class="tone-white card">
+            <h3>Inclusão de PCD e Acessibilidade</h3>
+            <div class="muted">Cota legal correta, adaptação razoável, acessibilidade física e digital, retenção e carreira.</div>
+        </div>
+        <div class="tone-white card">
+            <h3>Equidade e Diversidade</h3>
+            <div class="muted">Igualdade salarial, censo com LGPD, seleção e promoção sem discriminação.</div>
+        </div>
+        <div class="tone-white card">
+            <h3>Direitos Humanos e Cadeia</h3>
+            <div class="muted">Compromisso, riscos salientes, due diligence de fornecedores e canal de queixa.</div>
+        </div>
+        <div class="tone-white card">
+            <h3>Ambiente Seguro e Respeitoso</h3>
+            <div class="muted">Assédio e discriminação, psicossocial com recorte de grupos, emergência inclusiva.</div>
+        </div>
+        <div class="tone-white card">
+            <h3>Liderança e Governança do S</h3>
+            <div class="muted">Comitês com mandato, metas para líderes, indicadores e relato rastreável.</div>
+        </div>
+    </div>
+</section>
+<section class="section tone-white section-bordered">
+    <div class="container section-inner">
+        <h2>Como começar</h2>
+        <div class="card-grid">
+            <div>
+                <div class="eyebrow">1 · ENTRADA</div>
+                <h3>Check-up Legal do S</h3>
+                <div class="muted">2 a 3 semanas. Mostra onde a empresa está exposta.</div>
+            </div>
+            <div>
+                <div class="eyebrow">2 · DIAGNÓSTICO</div>
+                <h3>Diagnóstico Pertencer</h3>
+                <div class="muted">8 a 10 semanas. Linha de base e plano de 12 meses.</div>
+            </div>
+            <div>
+                <div class="eyebrow">3 · TRANSFORMAÇÃO</div>
+                <h3>Programas</h3>
+                <div class="muted">Inclusão PCD 360, Ambiente Respeitoso e outros.</div>
+            </div>
+            <div>
+                <div class="eyebrow">4 · PROVA</div>
+                <h3>Reavaliação em 12 meses</h3>
+                <div class="muted">A mesma régua mede a evolução.</div>
             </div>
         </div>
     </div>
-    <svg class="hero-waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#478d2b" d="M0 101c172 84 339 82 590 62C850 173 1111 155 1440 1v179H0Z"/>
-        <path fill="#185432" d="M780 169c226-15 470-74 660-169v180H780Z"/>
-        <path fill="#eac462" d="M670 171c265-23 544-71 770-115v20c-225 57-494 80-770 95Z"/>
-        <path fill="#fff" d="M0 158c194 34 432 20 696 12 312-10 526-35 744 2v8H0Z"/>
-    </svg>
 </section>
-
-<section class="container solutions-section" id="solucoes" aria-labelledby="solutions-title">
-    <div class="section-heading">
-        <h2 id="solutions-title">Nossas soluções</h2>
-        <p>Programas e práticas que geram impacto real nas pessoas, no negócio e na sociedade.</p>
-    </div>
-    {% include "partials/pillar_cards.html" %}
-</section>
-
-<section class="method-section" aria-labelledby="method-title">
-    {% include "partials/method_photo.html" %}
-    <div class="method-copy">
-        <p class="eyebrow">Nossa metodologia</p>
-        <h2 id="method-title">Da estratégia à transformação</h2>
-        <p>Um processo estruturado para gerar resultados consistentes.</p>
-        {% include "partials/method_steps.html" %}
+<section class="section container split-layout">
+    <div class="publication-mark" aria-hidden="true"><span>Francisco Rodrigues Neto</span><strong>Direitos e garantias às pessoas com deficiência</strong><span>A atuação do poder público no processo de inclusão</span></div>
+    <div>
+        <div class="eyebrow">Publicação</div>
+        <h2>Direitos e garantias às pessoas com deficiência</h2>
+        <p class="muted">Livro de Francisco Rodrigues Neto sobre a atuação do poder público no processo de inclusão. A base jurídica do nosso trabalho com empresas.</p>
+        <div class="flow-layout">
+            <a href="{% url 'core:knowledge' %}" class="button button-secondary">Conhecer o livro</a>
+            <a href="{% url 'core:knowledge' %}">Palestra baseada no livro →</a>
+        </div>
     </div>
 </section>
-
-<section class="container advantages-section" aria-labelledby="advantages-title">
-    <h2 id="advantages-title">Nossos diferenciais</h2>
-    <ul class="advantage-list">
-        {% for icon, label in advantages %}
-        <li>{% include "partials/icon.html" with icon=icon %}<span>{{ label }}</span></li>
-        {% endfor %}
-    </ul>
-</section>
-
-<section class="container impact-grid" aria-label="Experiência e publicações">
-    <article class="impact-card">
-        <div class="impact-copy">
-            <h2>Resultados que <em>transformam</em></h2>
-            <p>Programas que fortalecem a cultura organizacional e geram valor para as organizações.</p>
-            <a class="button button-outline-light" href="{% url 'core:experiences' %}">Conheça cases e experiências {% include "partials/icon.html" with icon="arrow" %}</a>
-        </div>
-        <ul class="impact-list">
-            {% for indicator in indicators %}
-            <li>{% include "partials/icon.html" with icon="chart" %}<span><strong>{{ indicator.value }}</strong>{{ indicator.label }}</span></li>
-            {% empty %}
-            <li>{% include "partials/icon.html" with icon="building" %}<span>Gestão e cultura organizacional</span></li>
-            <li>{% include "partials/icon.html" with icon="people" %}<span>Desenvolvimento de profissionais</span></li>
-            <li>{% include "partials/icon.html" with icon="book" %}<span>Programas de inclusão, ESG e governança</span></li>
-            {% endfor %}
-        </ul>
-    </article>
-    <article class="book-card">
-        <div class="book-cover" aria-hidden="true">
-            <small>Francisco Rodrigues Neto</small>
-            <strong>Direitos e garantias às pessoas com deficiência</strong>
-            <span>A atuação do poder público no processo de inclusão</span>
-            <span class="book-people">{% include "partials/icon.html" with icon="people" %}</span>
-        </div>
+<section class="section tone-teal">
+    <div class="container section-inner split-layout">
         <div>
-            <span class="book-label">Nossa trajetória</span>
-            <h2>Conheça o livro do nosso consultor</h2>
-            <p>Direitos e garantias às pessoas com deficiência, por Francisco Rodrigues Neto.</p>
-            <a class="text-link" href="{% url 'core:knowledge' %}#livro">Conheça a publicação {% include "partials/icon.html" with icon="arrow" %}</a>
+            <h2>Vamos olhar o S da sua empresa?</h2>
+            <div>Uma conversa de 30 minutos, sem custo, para entender o ponto de partida.</div>
         </div>
-    </article>
+        <a href="{% url 'core:contact' %}" class="tone-white button button-light">Agendar conversa</a>
+    </div>
 </section>
+</div>
 {% endblock %}
-

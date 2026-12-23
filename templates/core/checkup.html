@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Check-up Legal do S · Cultura ESG{% endblock %}
+{% block content %}
+<div class="social-page checkup-page">
+<section class="page-intro section tone-mist">
+    <div class="container section-inner split-layout">
+        <div>
+            <div class="muted">
+                <a href="{% url 'core:solutions' %}">Soluções</a>
+                / Produto principal
+            </div>
+            <h1>Check-up Legal do S</h1>
+            <p class="muted">Em 2 a 3 semanas, você sabe se a empresa cumpre as cinco obrigações sociais que a fiscalização e o Ministério Público já cobram, e o que corrigir primeiro.</p>
+        </div>
+        <div class="stack tone-white card">
+            <div>
+                <b>Prazo:</b>
+                2 a 3 semanas
+            </div>
+            <div>
+                <b>Para quem:</b>
+                Jurídico, RH, diretoria
+            </div>
+            <div>
+                <b>Formato:</b>
+                análise documental + 1 reunião de devolutiva
+            </div>
+            <a href="{% url 'core:contact' %}" class="button button-primary">Solicitar proposta</a>
+        </div>
+    </div>
+</section>
+<section class="section container">
+    <h2>O que verificamos</h2>
+    <div class="card-grid">
+        <div class="tone-white card">
+            <h3>Cota de PCD</h3>
+            <div class="muted">Lei 8.213/91, art. 93. Cálculo sobre o total de empregados e laudos vigentes.</div>
+        </div>
+        <div class="tone-white card">
+            <h3>Igualdade salarial</h3>
+            <div class="muted">Lei 14.611/2023. Relatório publicado e plano de ação.</div>
+        </div>
+        <div class="tone-white card">
+            <h3>Riscos psicossociais</h3>
+            <div class="muted">NR-1. Fatores psicossociais no inventário do PGR.</div>
+        </div>
+        <div class="tone-white card">
+            <h3>Assédio e violência</h3>
+            <div class="muted">Lei 14.457/2022. Regras, canal e capacitação anual.</div>
+        </div>
+        <div class="tone-white card">
+            <h3>Trabalho escravo</h3>
+            <div class="muted">Empresa e fornecedores diretos fora do Cadastro de Empregadores do MTE.</div>
+        </div>
+    </div>
+</section>
+<section class="section tone-white section-bordered">
+    <div class="container section-inner card-grid two-columns">
+        <div>
+            <h2>O que você recebe</h2>
+            <ul class="muted">
+                <li>Relatório com status de cada obrigação (atende, atende parcialmente, não atende)</li>
+                <li>Nível de exposição e prioridade de correção</li>
+                <li>Lista de documentos faltantes ou vencidos</li>
+                <li>Reunião de devolutiva com jurídico e RH</li>
+            </ul>
+        </div>
+        <div>
+            <h2>Como funciona</h2>
+            <ol class="muted">
+                <li>Reunião de abertura e lista de documentos</li>
+                <li>Análise documental e conferência de dados</li>
+                <li>Entrevistas curtas com RH, jurídico e SESMT</li>
+                <li>Relatório e devolutiva</li>
+            </ol>
+        </div>
+    </div>
+</section>
+<section class="section container split-layout">
+    <div>
+        <h2>E depois?</h2>
+        <p class="muted">O valor do Check-up é abatido se a empresa seguir para o Diagnóstico Pertencer, que mede as cinco dimensões completas e gera o plano de 12 meses.</p>
+        <a href="{% url 'core:methodology' %}">Conhecer o método →</a>
+    </div>
+    <div class="card muted">
+        <b>Importante.</b>
+        O Check-up avalia a gestão na data da análise. Não substitui fiscalização, auditoria legal nem parecer jurídico.
+    </div>
+</section>
+</div>
+{% endblock %}

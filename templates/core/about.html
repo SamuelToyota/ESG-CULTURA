@@ -1,40 +1,66 @@
 {% extends "base.html" %}
-{% block title %}Quem somos — CULTURA ESG{% endblock %}
+{% block title %}Quem somos · Cultura ESG{% endblock %}
 {% block content %}
-<header class="page-banner"><div class="container">
-    <p class="eyebrow">Quem somos</p>
-    <h1>Somos a CULTURA ESG</h1>
-    <p>Consultoria empresarial que integra pessoas, sustentabilidade e governança à cultura organizacional.</p>
-</div></header>
-<div class="container page-content">
-    <section class="prose">
-        <h2>Transformando compromissos em práticas concretas</h2>
-        <p>A CULTURA ESG apoia organizações na construção de ambientes mais inclusivos, sustentáveis e responsáveis, conectando conhecimento técnico, planejamento e desenvolvimento organizacional.</p>
-        <p>Nosso propósito é contribuir para o desenvolvimento das pessoas, o fortalecimento dos negócios e a geração de valor para a sociedade.</p>
-    </section>
-    <section>
-        <h2>Nossos sócios e consultores</h2>
-        <p class="section-intro">Dois olhares, um método. Trajetórias complementares em cultura organizacional, ESG, diversidade, inclusão e gestão de riscos.</p>
-        <div class="two-columns">
-            <article class="content-card">
-                <h3>Alan Silvério da Silva</h3>
-                <p class="specialty">SSMA, Riscos Psicossociais e ESG</p>
-                <p>Engenheiro de Segurança do Trabalho, com MBA Executivo em ESG e MBA em Gestão Empresarial, atua como consultor em Cultura Organizacional.</p>
-                <p>Possui mais de duas décadas de experiência na transformação da cultura de prevenção em resultados operacionais mensuráveis, com atuação em empresas nacionais e multinacionais.</p>
-            </article>
-            <article class="content-card">
-                <h3>Francisco Rodrigues Neto</h3>
-                <p class="specialty">Diversidade, Equidade e Inclusão da Pessoa com Deficiência</p>
-                <p>Mestre em Educação, com MBA em Diversidade e Inclusão nas Organizações, é palestrante e consultor em Diversidade e Inclusão.</p>
-                <p>Atua na implementação de programas que integram conformidade, acessibilidade, desenvolvimento profissional e governança. É autor de <a href="{% url 'core:knowledge' %}#livro">Direitos e garantias às pessoas com deficiência</a>.</p>
-            </article>
+<div class="social-page about-page">
+<section class="page-intro section tone-mist">
+    <div class="container section-inner">
+        <div class="eyebrow">Quem somos</div>
+        <h1>Dois especialistas, um método, um foco: o S do ESG.</h1>
+        <p class="muted">A Cultura ESG apoia empresas a transformar inclusão, equidade e direitos humanos em prática documentada, com resultado medido pela mesma régua do início ao fim.</p>
+    </div>
+</section>
+<section class="section container card-grid">
+    <div class="flow-layout tone-white card">
+        <div>
+            <h2>Francisco Rodrigues Neto</h2>
+            <div>Inclusão da pessoa com deficiência e DEI</div>
+            <div class="muted">
+                Mestre em Educação, MBA em Diversidade e Inclusão nas Organizações. Autor de
+                <i>Direitos e garantias às pessoas com deficiência</i>
+                . Conduz programas que unem cota legal, acessibilidade, carreira e governança.
+            </div>
         </div>
-    </section>
-    <section class="prose">
-        <h2>Atuação integrada</h2>
-        <p>A experiência dos sócios permite conectar cultura organizacional, inclusão, sustentabilidade, segurança e governança em projetos alinhados aos desafios de cada organização.</p>
-    </section>
-    {% include "partials/cta.html" %}
+    </div>
+    <div class="flow-layout tone-white card">
+        <div>
+            <h2>Alan Silvério da Silva</h2>
+            <div>Direitos humanos no trabalho, assédio e riscos psicossociais</div>
+            <div class="muted">Engenheiro de Segurança do Trabalho, MBA Executivo em ESG. Mais de 20 anos em empresas nacionais e multinacionais. Leva a disciplina da gestão de riscos para prevenção de assédio, discriminação e emergência inclusiva.</div>
+        </div>
+    </div>
+</section>
+<section class="section tone-white section-bordered">
+    <div class="container section-inner card-grid two-columns">
+        <div>
+            <h2>Rede de especialistas associados</h2>
+            <p class="muted">Para temas que pedem outra formação ou outro lugar de fala, trabalhamos com especialistas convidados: remuneração e estatística, acessibilidade digital, equidade racial e de gênero, intérpretes de Libras e consultores com deficiência.</p>
+        </div>
+        <div>
+            <h2>Nossos compromissos</h2>
+            <div class="stack muted">
+                <div>
+                    <b>Nada sobre nós sem nós.</b>
+                    Pessoas afetadas participam de diagnósticos e treinamentos.
+                </div>
+                <div>
+                    <b>Sem evidência, não pontua.</b>
+                    Não atestamos o que não pode ser comprovado.
+                </div>
+                <div>
+                    <b>Independência.</b>
+                    Quem conduz o projeto não avalia o resultado para o selo.
+                </div>
+                <div>
+                    <b>Referências.</b>
+                    Princípios Orientadores da ONU sobre Empresas e Direitos Humanos, LBI e Convenção da ONU sobre os Direitos das Pessoas com Deficiência.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section container">
+    <h2>Conheça o que fazemos</h2>
+    <a href="{% url 'core:solutions' %}" class="button button-primary">Ver soluções</a>
+</section>
 </div>
 {% endblock %}
-

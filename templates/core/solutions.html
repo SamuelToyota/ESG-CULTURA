@@ -1,18 +1,115 @@
 {% extends "base.html" %}
-{% block title %}Soluções — CULTURA ESG{% endblock %}
+{% block title %}Soluções · Cultura ESG{% endblock %}
 {% block content %}
-<header class="page-banner"><div class="container">
-    <p class="eyebrow">Nossas soluções</p>
-    <h1>Soluções que transformam cultura e geram valor.</h1>
-    <p>Consultoria e treinamento alinhados aos desafios e objetivos de cada organização.</p>
-</div></header>
-<div class="container page-content">
-    {% include "partials/pillar_cards.html" %}
-    <section class="prose">
-        <h2>Soluções personalizadas</h2>
-        <p>A partir de um diagnóstico, construímos propostas de trabalho que podem envolver consultoria, treinamento, desenvolvimento de programas, elaboração de políticas e acompanhamento de resultados.</p>
-    </section>
-    {% include "partials/cta.html" %}
+<div class="social-page solutions-page">
+<section class="page-intro section tone-mist">
+    <div class="container section-inner">
+        <div class="eyebrow">Soluções</div>
+        <h1>Do primeiro diagnóstico à prova de resultado.</h1>
+        <p class="muted">Cinco produtos principais e um conjunto de consultorias, cursos e workshops que se encaixam neles. Tudo é medido pelo mesmo método.</p>
+    </div>
+</section>
+<section class="section container">
+    <h2>Produtos principais</h2>
+    <div class="card-grid">
+        <div class="stack tone-white card">
+            <h3>Check-up Legal do S</h3>
+            <div class="muted">Os cinco pontos em que a lei já cobra: cota PCD, transparência salarial, NR-1, assédio e Lista Suja.</div>
+            <div class="muted">2 a 3 semanas · Jurídico, RH</div>
+            <a href="{% url 'core:checkup' %}" class="card-link">Conhecer o Check-up →</a>
+        </div>
+        <div class="stack tone-white card">
+            <h3>Diagnóstico Pertencer</h3>
+            <div class="muted">Mede a maturidade em 5 dimensões, com evidência e escuta das pessoas afetadas. Sai com plano de 12 meses.</div>
+            <div class="muted">8 a 10 semanas · Diretoria, RH, ESG</div>
+            <a href="{% url 'core:methodology' %}" class="card-link">Conhecer o diagnóstico →</a>
+        </div>
+        <div class="stack tone-white card">
+            <h3>Raio-X da Cota PCD</h3>
+            <div class="muted">Cálculo correto, laudos vigentes, eSocial conferido e funil de retenção.</div>
+            <div class="muted">3 a 4 semanas · RH, DP, Jurídico</div>
+            <a href="{% url 'core:proposal' %}?tema=Raio-X%20da%20Cota%20PCD" class="card-link">Solicitar Raio-X da Cota →</a>
+        </div>
+        <div class="stack tone-white card">
+            <h3>Programa Inclusão PCD 360</h3>
+            <div class="muted">Contratar, adaptar, reter e desenvolver, nas 7 dimensões de acessibilidade.</div>
+            <div class="muted">9 a 12 meses · RH, D&amp;I, Diretoria</div>
+            <a href="{% url 'core:proposal' %}?tema=Programa%20Inclus%C3%A3o%20PCD%20360" class="card-link">Solicitar Inclusão PCD 360 →</a>
+        </div>
+        <div class="stack tone-white card">
+            <h3>Ambiente Respeitoso</h3>
+            <div class="muted">Política, canal e apuração de assédio e discriminação, psicossocial com recorte de grupos e capacitação anual.</div>
+            <div class="muted">3 a 6 meses + anual · RH, SESMT, CIPA</div>
+            <a href="{% url 'core:proposal' %}?tema=Ambiente%20Respeitoso" class="card-link">Solicitar Ambiente Respeitoso →</a>
+        </div>
+    </div>
+</section>
+<section id="programas" class="section tone-white section-bordered">
+    <div class="container section-inner">
+        <h2>Mais soluções</h2>
+        <p class="muted">Sob consulta. Montamos a proposta a partir do diagnóstico.</p>
+        <div class="card-grid two-columns">
+            <div class="tone-white card">
+                <h3>Consultoria</h3>
+                <ul>
+                    <li class="list-entry"><b>Equidade Salarial e de Carreira</b> <span class="muted">· do relatório de transparência ao plano</span></li>
+                    <li class="list-entry"><b>Censo de Diversidade com LGPD</b> <span class="muted">· autodeclaração e proteção de dados</span></li>
+                    <li class="list-entry"><b>Due Diligence de Direitos Humanos</b> <span class="muted">· riscos salientes e fornecedores</span></li>
+                    <li class="list-entry"><b>Auditoria de Acessibilidade Digital</b> <span class="muted">· WCAG e testes com usuários com deficiência</span></li>
+                    <li class="list-entry"><b>Acessibilidade Física e do Posto</b> <span class="muted">· NBR 9050 e adaptação razoável</span></li>
+                    <li class="list-entry"><b>Emergência Inclusiva</b> <span class="muted">· abandono, alarmes e brigada preparados para PCD</span></li>
+                    <li class="list-entry"><b>Retorno ao Trabalho sem Discriminação</b> <span class="muted">· afastados e reabilitados</span></li>
+                    <li class="list-entry"><b>Governança do S</b> <span class="muted">· comitês, grupos de afinidade e indicadores</span></li>
+                    <li class="list-entry"><b>Núcleo de Inclusão</b> <span class="muted">· acompanhamento mensal contínuo</span></li>
+                    <li class="list-entry"><b>Plantão de Adaptação Razoável</b> <span class="muted">· pacote de horas para casos concretos</span></li>
+                </ul>
+            </div>
+            <div class="tone-white card">
+                <h3>Treinamentos online</h3>
+                <ul>
+                    <li class="list-entry"><b>Cota PCD sem Erro</b> <span class="muted">· RH, DP e SESMT · 4h com certificado</span></li>
+                    <li class="list-entry"><b>Gestor que Contrata e Desenvolve PCD</b> <span class="muted">· 3 módulos</span></li>
+                    <li class="list-entry"><b>Prevenção ao Assédio e à Discriminação</b> <span class="muted">· anual, Lei 14.457</span></li>
+                    <li class="list-entry"><b>Letramento Antidiscriminatório</b> <span class="muted">· micro-módulos de 15 min</span></li>
+                    <li class="list-entry"><b>Atendimento e Comunicação Acessíveis</b> <span class="muted">· 3h</span></li>
+                    <li class="list-entry"><b>Formação de Comitês e Grupos de Afinidade</b> <span class="muted">· 4h</span></li>
+                </ul>
+            </div>
+            <div class="tone-white card">
+                <h3>Treinamentos in company</h3>
+                <ul>
+                    <li class="list-entry"><b>Recrutamento e Onboarding Inclusivos</b> <span class="muted">· 8h</span></li>
+                    <li class="list-entry"><b>Acessibilidade no Posto de Trabalho</b> <span class="muted">· 4h sala + 4h campo</span></li>
+                    <li class="list-entry"><b>CIPA+A preparada para relatos</b> <span class="muted">· 4h</span></li>
+                    <li class="list-entry"><b>Liderança Inclusiva com Metas</b> <span class="muted">· 2 encontros + 90 dias</span></li>
+                    <li class="list-entry"><b>Simulado de Emergência Inclusiva</b> <span class="muted">· meio dia</span></li>
+                    <li class="list-entry"><b>Roda com Pessoas com Deficiência</b> <span class="muted">· 2h, co-facilitada por PCD</span></li>
+                </ul>
+            </div>
+            <div class="tone-white card">
+                <h3>Workshops e palestras</h3>
+                <ul>
+                    <li class="list-entry"><b>Direitos e Garantias da PCD: o que a empresa precisa provar</b> <span class="muted">· palestra</span></li>
+                    <li class="list-entry"><b>Assédio, discriminação e NR-1: o recorte que o PGR esquece</b> <span class="muted">· palestra</span></li>
+                    <li class="list-entry"><b>Riscos Sociais Salientes para Diretoria</b> <span class="muted">· workshop 3h</span></li>
+                    <li class="list-entry"><b>Do Relatório de Transparência ao Plano</b> <span class="muted">· workshop 3h</span></li>
+                    <li class="list-entry"><b>Sprint de Acessibilidade</b> <span class="muted">· workshop 4h</span></li>
+                    <li class="list-entry"><b>Neurodiversidade e Adaptação Razoável</b> <span class="muted">· palestra ou workshop</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section container split-layout">
+    <div>
+        <h2>O que não fazemos</h2>
+        <p class="muted">Inventário de gases de efeito estufa, licenciamento ambiental, laudos de insalubridade e due diligence anticorrupção. Indicamos parceiros. Especialização também é saber dizer não.</p>
+    </div>
+    <div class="tone-teal card">
+        <h3>Não sabe por onde começar?</h3>
+        <div>O Check-up Legal mostra a prioridade em 2 a 3 semanas.</div>
+        <a href="{% url 'core:checkup' %}" class="tone-white button button-light">Conhecer o Check-up</a>
+    </div>
+</section>
 </div>
 {% endblock %}
-
